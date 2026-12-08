@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+				<title>Academic Credential Verification</title>
+
+				<link rel="stylesheet" href="style.css">
+</head>
+
+	<body>
+		<header class="header">
+			<div>
+				<h1>Academic Credential Verification</h1>
+				<p>KFUPM-cdbe216a | Information Systems</p>
+			</div>
+
+			<div class="wallet-area">
+				<span id="networkStatus">Not connected</span>
+				<button id="connectWalletBtn">Connect Wallet</button>
+			</div>
+		</header>
+
+		<main class="container">
+
+			<section class="welcome-card">
+				<h2>Blockchain Academic Credential System</h2>
+				<p>
+					Issue, revoke, and verify academic credentials securely using
+					Ethereum blockchain technology.
+				</p>
+			</section>
+
+			<div class="grid">
+
+				<section class="card">
+					<h2>Issue Credential</h2>
+
+					<label>Credential ID</label>
+					<input id="issueCredentialId"
+						   placeholder="0x...">
+
+						<label>Raw Credential Data</label>
+						<textarea id="issueRawData"
+								  placeholder="Student ID|Program|Graduation Date|GPA"></textarea>
+
+						<label>Holder Address</label>
+						<input id="holderAddress"
+							   placeholder="0x...">
+
+							<button id="generateIssueHashBtn">
+								Generate Credential Hash
+							</button>
+
+							<label>Generated Hash</label>
+							<input id="issueCredentialHash"
+								   readonly=""
+								   placeholder="Hash will appear here">
+
+								<button id="issueCredentialBtn" class="primary">
+									Issue Credential
+								</button>
+
+								<p id="issueResult" class="result"></p>
+							</section>
+
+				<section class="card">
+					<h2>Revoke Credential</h2>
+
+					<label>Credential ID</label>
+					<input id="revokeCredentialId"
+						   placeholder="0x...">
+
+						<button id="revokeCredentialBtn" class="danger">
+							Revoke Credential
+						</button>
+
+						<p id="revokeResult" class="result"></p>
+					</section>
+
+				<section class="card">
+					<h2>Verify Credential</h2>
+
+					<label>Credential ID</label>
+					<input id="verifyCredentialId"
+						   placeholder="0x...">
+
+						<label>Raw Credential Data</label>
+						<textarea id="verifyRawData"
+								  placeholder="Student ID|Program|Graduation Date|GPA"></textarea>
+
+						<button id="verifyCredentialBtn" class="primary">
+							Verify Credential
+						</button>
+
+						<button id="paidVerifyBtn">
+							Verify With Fee
+						</button>
+
+						<div id="verificationResult" class="verification-result">
+							Verification result will appear here.
+						</div>
+					</section>
+
+				<section class="card">
+					<h2>Credential Details</h2>
+
+					<label>Credential ID</label>
+					<input id="detailsCredentialId"
+						   placeholder="0x...">
+
+						<button id="getDetailsBtn">
+							Get Credential Details
+						</button>
+
+						<div id="detailsResult" class="details-result">
+							Credential details will appear here.
+						</div>
+					</section>
+
+				<section class="card full-width">
+					<h2>QR Code Verification</h2>
+
+					<p>
+						Use the credential ID and hash from the QR code to verify
+						the credential.
+					</p>
+
+					<label>Credential ID</label>
+					<input id="qrCredentialId"
+						   placeholder="0x...">
+
+						<label>Credential Hash</label>
+						<input id="qrCredentialHash"
+							   placeholder="0x...">
+							<button id="qrVerifyBtn">
+								Verify QR Credential
+							</button>
+
+							<button id="generateQrBtn">
+								Generate QR Code
+							</button>
+
+							<div id="qrCode"></div>
+
+							<div id="qrResult" class="verification-result">
+								QR verification result will appear here.
+							</div>
+						</section>
+
+			</div>
+		</main>
+
+		<footer>
+			<p>ICS 440 - Cryptography and Blockchain Applications</p>
+			<p>Group 6 | KFUPM-cdbe216a</p>
+		</footer>
+
+		<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+		<script src="app.js"></script>
+	</body>
+</html>
